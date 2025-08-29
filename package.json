@@ -1,0 +1,44 @@
+{
+  "name": "strudel-samples",
+  "version": "1.0.0",
+  "description": "preact app for testing strudel audio samples",
+  "main": "src/index.js",
+  "scripts": {
+    "build": "/bin/bash -c 'npm run pre-build && mkdir -p dist && time node --no-deprecation build.cjs'",
+    "pre-build": "echo 'no pre-build needed'",
+    "watch": "DEV_BUILD=1 nodemon -w src -w static -w build.cjs -w package.json -w html -e js,html,css,mjs -x npm run build -i src/config.js",
+    "run": "cd ./dist && reload -p 8081",
+    "dev": "npm run watch & npm run run"
+  },
+  "type": "module",
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "htm": "^3.1.1",
+    "preact": "^10.23.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.24.0",
+    "@babel/preset-env": "^7.24.0",
+    "@browserify/envify": "^6.0.0",
+    "@browserify/uglifyify": "^6.0.0",
+    "babelify": "^10.0.0",
+    "browser-pack-flat": "^3.5.0",
+    "browserify": "^17.0.0",
+    "common-shakeify": "^1.1.2",
+    "exorcist": "^2.0.0",
+    "minify-stream": "^2.1.0",
+    "nodemon": "^3.1.0",
+    "reload": "^3.2.1",
+    "terser": "^5.28.1"
+  },
+  "bundle": {
+    "entrypoint": "./src/index.js",
+    "pages": [
+      "index.html"
+    ],
+    "style": [
+      "style.css"
+    ]
+  }
+}

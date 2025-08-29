@@ -1,0 +1,414 @@
+body {
+  font-family: 'Monaco', 'Menlo', monospace;
+  background: #0a0a0a;
+  color: #00ff00;
+  margin: 0;
+  padding: 20px;
+}
+
+.container, .app {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1, h2 {
+  color: #00ff88;
+  margin-bottom: 20px;
+}
+
+/* PACK LIST STYLES */
+.pack-list-container {
+  width: 100%;
+}
+
+.pack-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.pack-list-header h1 {
+  margin: 0;
+}
+
+.import-btn {
+  background: #0066cc;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 4px;
+}
+
+.import-btn:hover {
+  background: #0088ff;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #888;
+}
+
+.empty-state p {
+  margin-bottom: 20px;
+}
+
+.packs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+}
+
+.packs-table th {
+  background: #1a1a1a;
+  color: #00ff88;
+  padding: 10px;
+  text-align: left;
+  border: 1px solid #333;
+}
+
+.packs-table td {
+  padding: 8px 10px;
+  border: 1px solid #333;
+  vertical-align: middle;
+}
+
+.packs-table tr:nth-child(even) {
+  background: #111;
+}
+
+.packs-table tr:hover {
+  background: #222;
+}
+
+.packs-table tr.favorite {
+  background: #1a1a00;
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 1.2em;
+  padding: 2px 6px;
+}
+
+.star-btn.starred {
+  color: #ffaa00;
+}
+
+.star-btn:hover {
+  color: #ffaa00;
+}
+
+.pack-name {
+  padding: 0;
+}
+
+.pack-name-btn {
+  background: none;
+  border: none;
+  color: #00ff88;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+}
+
+.pack-name-btn:hover {
+  color: #00ffaa;
+  text-decoration: underline;
+}
+
+.pack-count {
+  color: #ffaa00;
+  text-align: center;
+}
+
+.pack-date {
+  color: #888;
+  font-size: 0.85em;
+}
+
+.pack-actions {
+  white-space: nowrap;
+}
+
+.view-btn {
+  background: #00aa44;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  margin: 0 2px;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 3px;
+  font-size: 0.85em;
+}
+
+.view-btn:hover {
+  background: #00cc55;
+}
+
+.delete-btn {
+  background: #aa4444;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  margin: 0 2px;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 3px;
+  font-size: 0.85em;
+}
+
+.delete-btn:hover {
+  background: #cc5555;
+}
+
+/* PACK VIEWER STYLES */
+.pack-viewer-container {
+  width: 100%;
+}
+
+.pack-viewer-header {
+  margin-bottom: 30px;
+}
+
+.back-btn {
+  background: #333;
+  color: #00ff00;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+
+.back-btn:hover {
+  background: #444;
+}
+
+.pack-viewer-header h1 {
+  margin: 10px 0;
+}
+
+.pack-info {
+  display: flex;
+  gap: 20px;
+  color: #888;
+  font-size: 0.9em;
+}
+
+.pack-url {
+  color: #aaa;
+}
+
+.pack-meta {
+  color: #ffaa00;
+}
+
+.controls {
+  /* remove centering and height since stop button is now fixed */
+}
+
+.stop-btn-fixed {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #ff4444;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 8px;
+  font-size: 1em;
+  box-shadow: 0 4px 12px rgba(255, 68, 68, 0.3);
+  z-index: 999;
+}
+
+.stop-btn-fixed:hover {
+  background: #cc3333;
+  box-shadow: 0 6px 16px rgba(255, 68, 68, 0.4);
+}
+
+/* SAMPLES TABLE */
+.samples-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 0.9em;
+}
+
+.samples-table th {
+  background: #1a1a1a;
+  color: #00ff88;
+  padding: 10px;
+  text-align: left;
+  border: 1px solid #333;
+}
+
+.samples-table td {
+  padding: 8px 10px;
+  border: 1px solid #333;
+  vertical-align: middle;
+}
+
+.samples-table tr:nth-child(even) {
+  background: #111;
+}
+
+.samples-table tr:hover {
+  background: #222;
+}
+
+.sample-name {
+  color: #00ff88;
+  font-weight: bold;
+}
+
+.sample-count {
+  color: #ffaa00;
+  text-align: center;
+  font-weight: bold;
+}
+
+.sample-actions {
+  padding: 5px;
+}
+
+.index-btn {
+  background: #00aa44;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  margin: 2px;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 3px;
+  font-size: 0.85em;
+  min-width: 24px;
+}
+
+.index-btn:hover {
+  background: #00cc55;
+}
+
+/* IMPORT DIALOG STYLES */
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.dialog {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 20px;
+  min-width: 400px;
+  max-width: 600px;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.dialog-header h2 {
+  margin: 0;
+  color: #00ff88;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  font-size: 1.5em;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+}
+
+.close-btn:hover {
+  color: #fff;
+}
+
+.import-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.import-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #00ff88;
+}
+
+.url-input {
+  background: #0a0a0a;
+  border: 1px solid #333;
+  color: #00ff00;
+  padding: 10px;
+  font-family: inherit;
+  border-radius: 4px;
+}
+
+.url-input:focus {
+  outline: none;
+  border-color: #00ff88;
+}
+
+.error {
+  background: #331111;
+  border: 1px solid #aa2222;
+  color: #ff6666;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.dialog-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.cancel-btn {
+  background: #333;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 4px;
+}
+
+.cancel-btn:hover {
+  background: #444;
+}
+
+.import-btn:disabled {
+  background: #555;
+  cursor: not-allowed;
+}
