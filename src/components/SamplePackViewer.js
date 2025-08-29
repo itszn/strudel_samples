@@ -67,40 +67,106 @@ export default class SamplePackViewer extends Component {
     const { url } = pack;
     
     if (url.includes('raw.githubusercontent.com')) {
-      // parse github url to shorthand format
+      // parse GitHub raw URL
       const parts = url.split('/');
-      const userIndex = parts.findIndex(p => p === 'raw.githubusercontent.com') + 1;
-      if (userIndex < parts.length - 2) {
-        const user = parts[userIndex].toLowerCase();
-        const repo = parts[userIndex + 1].toLowerCase().replace(/[^a-z0-9-]/g, '-');
-        const branchPart = parts[userIndex + 2];
-        
-        // determine actual branch name (skip refs/heads/ if present)
-        let branch = 'main';
-        if (branchPart === 'refs' && parts[userIndex + 3] === 'heads') {
-          branch = parts[userIndex + 4] || 'main';
-        } else if (branchPart !== 'main' && branchPart !== 'refs') {
-          branch = branchPart;
-        }
-        
-        // only include branch if not main
-        if (branch === 'main') {
-          return `samples("github:${user}/${repo}")`;
-        } else {
-          return `samples("github:${user}/${repo}/${branch}")`;
+      const hostIndex = parts.findIndex(p => p === 'raw.githubusercontent.com');
+      if (hostIndex !== -1) {
+        const user = parts[hostIndex + 1];
+        const repo = parts[hostIndex + 2];
+        const branchOrRefs = parts[hostIndex + 3];
+
+        if (user && repo && branchOrRefs) {
+          let branch = 'main';
+          let pathStartIndex;
+          if (branchOrRefs === 'refs' && parts[hostIndex + 4] === 'heads') {
+            branch = parts[hostIndex + 5] || 'main';
+            pathStartIndex = hostIndex + 6;
+          } else {
+            branch = branchOrRefs;
+            pathStartIndex = hostIndex + 4;
+          }
+
+          const filePath = parts.slice(pathStartIndex).join('/');
+          const isAtRepoRoot = filePath && !filePath.includes('/');
+
+          if (isAtRepoRoot) {
+            const userSlug = user.toLowerCase();
+            const repoSlug = repo.toLowerCase().replace(/[^a-z0-9-]/g, '-');
+            if (branch === 'main') {
+              return `samples('github:${userSlug}/${repoSlug}')`;
+            } else {
+              return `samples('github:${userSlug}/${repoSlug}/${branch}')`;
+            }
+          }
         }
       }
     }
     
     // fallback to full url
-    return `samples("${url}")`;
+    return `samples('${url}')`;
+  }
+
+  getGithubViewUrl = (url) => {
+    if (!url || typeof url !== 'string') return null;
+    if (!url.includes('raw.githubusercontent.com')) return null;
+
+    const parts = url.split('/');
+    const hostIndex = parts.findIndex(p => p === 'raw.githubusercontent.com');
+    if (hostIndex === -1) return null;
+
+    const user = parts[hostIndex + 1];
+    const repo = parts[hostIndex + 2];
+    const branchOrRefs = parts[hostIndex + 3];
+
+    if (!user || !repo || !branchOrRefs) return null;
+
+    let branch = 'main';
+    let pathStartIndex;
+    if (branchOrRefs === 'refs' && parts[hostIndex + 4] === 'heads') {
+      branch = parts[hostIndex + 5] || 'main';
+      pathStartIndex = hostIndex + 6;
+    } else {
+      branch = branchOrRefs;
+      pathStartIndex = hostIndex + 4;
+    }
+
+    const filePath = parts.slice(pathStartIndex).join('/');
+    if (!filePath) return null;
+
+    return `https://github.com/${user}/${repo}/blob/${branch}/${filePath}`;
   }
 
   handleCopyCode = async () => {
     const { pack } = this.props;
     const code = this.generateSamplesCode(pack);
+    // Try modern clipboard API first
     try {
-      await navigator.clipboard.writeText(code);
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(code);
+        return;
+      }
+    } catch (error) {
+      // fall back to legacy copy method below
+    }
+
+    // Fallback: use a hidden textarea and execCommand('copy')
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = code;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '0';
+      textarea.style.left = '0';
+      textarea.style.opacity = '0';
+      textarea.style.pointerEvents = 'none';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const successful = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      if (!successful) {
+        throw new Error('execCommand copy failed');
+      }
     } catch (error) {
       console.error('failed to copy code:', error);
     }
@@ -137,6 +203,18 @@ export default class SamplePackViewer extends Component {
     }
   }
 
+  handlePlayClick = (e, fileUrl, sampleName, index) => {
+    if (e && e.ctrlKey) {
+      try {
+        window.open(fileUrl, '_blank', 'noopener,noreferrer');
+      } catch (err) {
+        // no-op
+      }
+      return;
+    }
+    this.playSample(sampleName, index);
+  }
+
   stopSample = () => {
     if (this.state.currentlyPlaying) {
       this.state.currentlyPlaying.pause();
@@ -158,6 +236,7 @@ export default class SamplePackViewer extends Component {
           <div class="pack-info">
           <span class="pack-url">${pack.url}</span>
           <span class="pack-meta">${pack.samples.length} samples</span>
+          ${this.getGithubViewUrl(pack.url) && html`<a href=${this.getGithubViewUrl(pack.url)} target="_blank" rel="noopener noreferrer" class="github-file-link">view on github</a>`}
           </div>
 
         <div class="code-block">
@@ -222,7 +301,7 @@ export default class SamplePackViewer extends Component {
                     ${sample.files.map((file, index) => html`
                       <button 
                         key=${index}
-                        onClick=${() => this.playSample(sample.name, index)}
+                        onClick=${(e) => this.handlePlayClick(e, file, sample.name, index)}
                         class="index-btn"
                       >
                         ${index}

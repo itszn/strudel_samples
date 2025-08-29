@@ -1,6 +1,6 @@
 import { h, Component } from 'preact';
 import { html } from 'htm/preact';
-import { getSamplePacks } from '../utils/storage.js';
+import { getAllPacksMerged } from '../utils/packs.js';
 import { getAllSamplesFromPacks, loadSamplePackFromUrl } from '../utils/sampleUtils.js';
 
 export default class GlobalSampleSearch extends Component {
@@ -20,8 +20,8 @@ export default class GlobalSampleSearch extends Component {
     this.loadAllSamples();
   }
 
-  loadAllSamples = () => {
-    const packs = getSamplePacks();
+  loadAllSamples = async () => {
+    const packs = await getAllPacksMerged();
     const allSamples = getAllSamplesFromPacks(packs);
     this.setState({ allSamples }, () => {
       this.filterSamples();
@@ -117,6 +117,18 @@ export default class GlobalSampleSearch extends Component {
     }
   }
 
+  handlePlayClick = (e, fileUrl, packUrl, sampleName, index) => {
+    if (e && e.ctrlKey) {
+      try {
+        window.open(fileUrl, '_blank', 'noopener,noreferrer');
+      } catch (err) {
+        // no-op
+      }
+      return;
+    }
+    this.playSample(packUrl, sampleName, index);
+  }
+
   stopSample = () => {
     if (this.state.currentlyPlaying) {
       this.state.currentlyPlaying.pause();
@@ -204,7 +216,7 @@ export default class GlobalSampleSearch extends Component {
                           ${sampleData?.files.map((file, index) => html`
                             <button 
                               key=${index}
-                              onClick=${() => this.playSample(sample.packUrl, sample.name, index)}
+                              onClick=${(e) => this.handlePlayClick(e, file, sample.packUrl, sample.name, index)}
                               class="index-btn"
                             >
                               ${index}

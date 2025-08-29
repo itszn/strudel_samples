@@ -307,6 +307,16 @@ h1, h2 {
   color: #ffaa00;
 }
 
+.github-file-link {
+  color: #00ff88;
+  text-decoration: none;
+}
+
+.github-file-link:hover {
+  color: #00ffaa;
+  text-decoration: underline;
+}
+
 .controls {
   /* remove centering and height since stop button is now fixed */
 }

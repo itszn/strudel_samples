@@ -1,18 +1,59 @@
 import { h } from 'preact';
+import { useEffect, useState } from 'preact/hooks';
 import { html } from 'htm/preact';
 import SamplePackViewer from '../components/SamplePackViewer.js';
 import { useLocation } from 'preact-iso';
-import { getSamplePacks } from '../utils/storage.js';
+import { getAllPacksMerged } from '../utils/packs.js';
+import { loadSamplePackFromUrl } from '../utils/sampleUtils.js';
 
 export default function PackView({ params }) {
   const location = useLocation();
   const packId = decodeURIComponent(params.id);
-  const packs = getSamplePacks();
-  const pack = packs.find(p => p.id === packId);
+  const [pack, setPack] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      setLoading(true);
+      const packs = await getAllPacksMerged();
+      const found = packs.find(p => p.id === packId);
+      if (!found) {
+        if (!cancelled) {
+          setPack(null);
+          setLoading(false);
+        }
+        return;
+      }
+      // if preloaded and missing samples, lazy load now
+      if (!found.samples || found.samples.length === 0) {
+        try {
+          const data = await loadSamplePackFromUrl(found.url);
+          found.samples = data.samples;
+          found.sampleCount = data.samples.length;
+        } catch (e) {
+          console.error('failed to load pack samples:', e);
+        }
+      }
+      if (!cancelled) {
+        setPack(found);
+        setLoading(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [packId]);
 
   const handleBack = () => {
     location.route('/');
   };
+
+  if (loading) {
+    return html`
+      <div class="loading-page">
+        <p>loading pack...</p>
+      </div>
+    `;
+  }
 
   if (!pack) {
     return html`

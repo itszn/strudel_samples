@@ -11,8 +11,13 @@ export async function loadSamplePackFromUrl(url) {
   const samples = [];
 
   // parse sample definitions - one entry per sample set
-  for (const [sampleName, sampleDef] of Object.entries(data)) {
+  for (let [sampleName, sampleDef] of Object.entries(data)) {
     if (sampleName === '_base') continue;
+
+    if (!(typeof sampleDef === 'string' || Array.isArray(sampleDef))) {
+      // Only support one note atm
+      sampleDef = sampleDef[Object.keys(sampleDef)[0]];
+    }
 
     if (typeof sampleDef === 'string') {
       // single file
@@ -26,6 +31,8 @@ export async function loadSamplePackFromUrl(url) {
         name: sampleName,
         files: sampleDef.map(file => baseUrl + file)
       });
+    } else {
+      console.warn(`Skipping sample ${sampleName} because it's not a string or array`, sampleDef);
     }
   }
 

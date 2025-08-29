@@ -1,6 +1,8 @@
 import { h, Component } from 'preact';
 import { html } from 'htm/preact';
-import { getSamplePacks, toggleFavorite, deleteSamplePack } from '../utils/storage.js';
+import { getAllPacksMerged } from '../utils/packs.js';
+import { deleteSamplePack } from '../utils/storage.js';
+import { toggleFavorite as toggleFavoriteId } from '../utils/favorites.js';
 
 export default class SamplePackList extends Component {
   constructor(props) {
@@ -16,8 +18,8 @@ export default class SamplePackList extends Component {
     this.loadPacks();
   }
 
-  loadPacks = () => {
-    const packs = getSamplePacks();
+  loadPacks = async () => {
+    const packs = await getAllPacksMerged();
     // sort: favorites first, then by name
     packs.sort((a, b) => {
       if (a.favorite !== b.favorite) {
@@ -64,7 +66,7 @@ export default class SamplePackList extends Component {
   }
 
   handleToggleFavorite = (packId) => {
-    toggleFavorite(packId);
+    toggleFavoriteId(packId);
     this.loadPacks(); // reload to update sorting
   }
 
@@ -77,6 +79,19 @@ export default class SamplePackList extends Component {
 
   handleViewPack = (pack) => {
     this.props.onViewPack(pack);
+  }
+
+  handlePackClick = (e, pack) => {
+    if (e && e.ctrlKey) {
+      const href = `/pack/${encodeURIComponent(pack?.id || '')}`;
+      try {
+        window.open(href, '_blank', 'noopener,noreferrer');
+      } catch (err) {
+        // no-op
+      }
+      return;
+    }
+    this.handleViewPack(pack);
   }
 
   render() {
@@ -146,7 +161,7 @@ export default class SamplePackList extends Component {
                   </td>
                   <td class="pack-name">
                     <button 
-                      onClick=${() => this.handleViewPack(pack)}
+                      onClick=${(e) => this.handlePackClick(e, pack)}
                       class="pack-name-btn"
                     >
                       ${pack.name}
@@ -154,21 +169,23 @@ export default class SamplePackList extends Component {
                   </td>
                   <td class="pack-count">${pack.sampleCount}</td>
                   <td class="pack-date">
-                    ${new Date(pack.createdAt).toLocaleDateString()}
+                    ${pack.createdAt ? new Date(pack.createdAt).toLocaleDateString() : '—'}
                   </td>
                   <td class="pack-actions">
                     <button 
-                      onClick=${() => this.handleViewPack(pack)}
+                      onClick=${(e) => this.handlePackClick(e, pack)}
                       class="view-btn"
                     >
                       view
                     </button>
-                    <button 
-                      onClick=${() => this.handleDelete(pack.id, pack.name)}
-                      class="delete-btn"
-                    >
-                      delete
-                    </button>
+                    ${pack.source === 'imported' && html`
+                      <button 
+                        onClick=${() => this.handleDelete(pack.id, pack.name)}
+                        class="delete-btn"
+                      >
+                        delete
+                      </button>
+                    `}
                   </td>
                 </tr>
               `)}

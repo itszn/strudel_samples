@@ -7,7 +7,7 @@ export default function Search() {
   const location = useLocation();
 
   const handleViewSample = (packId, sampleName) => {
-    location.route(`/pack/${encodeURIComponent(packId)}#${sampleName}`);
+    window.location = `/pack/${encodeURIComponent(packId)}#${sampleName}`;
   };
 
   return html`
