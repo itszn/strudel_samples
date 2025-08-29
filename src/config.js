@@ -1,5 +1,5 @@
-// development configuration
+// production configuration  
 export const config = {
-  debug: true,
-  apiUrl: 'http://localhost:3000'
+  debug: false,
+  apiUrl: 'https://api.example.com'
 };

@@ -8,7 +8,8 @@
     "pre-build": "echo 'no pre-build needed'",
     "watch": "DEV_BUILD=1 nodemon -w src -w static -w build.cjs -w package.json -w html -e js,html,css,mjs -x npm run build -i src/config.js",
     "run": "node src/server.js",
-    "dev": "npm run watch & npm run run"
+    "dev": "npm run watch & npm run run",
+    "deploy": "npm run build && wrangler deploy"
   },
   "type": "module",
   "author": "",
@@ -34,7 +35,8 @@
     "minify-stream": "^2.1.0",
     "nodemon": "^3.1.0",
     "reload": "^3.2.1",
-    "terser": "^5.28.1"
+    "terser": "^5.28.1",
+    "wrangler": "^4.33.1"
   },
   "bundle": {
     "entrypoint": "./src/index.js",

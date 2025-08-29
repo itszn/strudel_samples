@@ -14,7 +14,7 @@ export default function App() {
         <div class="app">
           <${Router}>
             <${Home} path="/" />
-            <${Route} path="/pack/:id" component=${PackView} />
+            <${Route} path="/pack/:id*" component=${PackView} />
             <${Import} path="/import" />
             <${Search} path="/search" />
             <${NotFound} default />
