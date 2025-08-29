@@ -14,16 +14,17 @@ export function getSamplePacks() {
 export function saveSamplePack(pack) {
   try {
     const packs = getSamplePacks();
-    const existing = packs.findIndex(p => p.url === pack.url);
+    const packId = pack.name; // use name as ID
+    const existing = packs.findIndex(p => p.id === packId);
     
     if (existing !== -1) {
       // update existing pack
-      packs[existing] = { ...packs[existing], ...pack, updatedAt: Date.now() };
+      packs[existing] = { ...packs[existing], ...pack, id: packId, updatedAt: Date.now() };
     } else {
       // add new pack
       packs.push({
         ...pack,
-        id: Date.now().toString(),
+        id: packId,
         createdAt: Date.now(),
         updatedAt: Date.now(),
         favorite: false

@@ -105,6 +105,25 @@ h1, h2 {
   margin: 0;
 }
 
+.header-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.search-btn {
+  background: #aa6600;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 4px;
+}
+
+.search-btn:hover {
+  background: #cc8800;
+}
+
 .import-btn {
   background: #0066cc;
   color: white;
@@ -343,24 +362,25 @@ h1, h2 {
   background: #222;
 }
 
+.samples-table tr:target {
+  background: #003300;
+  border: 1px solid #00ff88;
+}
+
 .sample-name {
   padding: 0;
 }
 
-.sample-name-btn {
-  background: none;
-  border: none;
+.sample-name-link {
   color: #00ff88;
   font-weight: bold;
-  cursor: pointer;
+  text-decoration: none;
   padding: 4px 0;
-  font-family: inherit;
-  font-size: inherit;
-  text-align: left;
+  display: block;
   width: 100%;
 }
 
-.sample-name-btn:hover {
+.sample-name-link:hover {
   color: #00ffaa;
   text-decoration: underline;
 }
@@ -518,4 +538,84 @@ h1, h2 {
 .error-page p {
   margin-bottom: 30px;
   font-size: 1.1em;
+}
+
+/* GLOBAL SEARCH STYLES */
+.global-search-container {
+  width: 100%;
+}
+
+.search-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.global-samples-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 0.9em;
+}
+
+.global-samples-table th {
+  background: #1a1a1a;
+  color: #00ff88;
+  padding: 10px;
+  text-align: left;
+  border: 1px solid #333;
+}
+
+.global-samples-table td {
+  padding: 8px 10px;
+  border: 1px solid #333;
+  vertical-align: middle;
+}
+
+.global-samples-table tr:nth-child(even) {
+  background: #111;
+}
+
+.global-samples-table tr:hover {
+  background: #222;
+}
+
+.view-sample-btn {
+  background: #0066cc;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 3px;
+  font-size: 0.85em;
+}
+
+.view-sample-btn:hover {
+  background: #0088ff;
+}
+
+.load-sample-btn {
+  background: #666600;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 3px;
+  font-size: 0.85em;
+}
+
+.load-sample-btn:hover:not(:disabled) {
+  background: #888800;
+}
+
+.load-sample-btn:disabled {
+  background: #333;
+  cursor: not-allowed;
+}
+
+.play-buttons {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
 }

@@ -102,6 +102,9 @@ async function process_bundle(conf_f, name) {
 
   let output = `${OUT_DIR}/static/bundle/${fname}`;
   let b = await browserify(entrypoint, {
+    plugin: [
+      [ require('esmify'), { /* ... options ... */ } ]
+    ],
     debug: IS_DEV
   })
   .transform("babelify", {
@@ -290,7 +293,7 @@ function create_bundle_html(bundle) {
         if (!j.static) {
             tail += `<script src="${j.src}" crossorigin="${j.crossorigin ? 'anonymous' : 'none'}"></script>`;
         } else {
-            tail += `<script src="./static/${j.src}"></script>`;
+            tail += `<script src="/static/${j.src}"></script>`;
         }
         tail += '\n    ';
     }
@@ -298,7 +301,7 @@ function create_bundle_html(bundle) {
         if (!c.static) {
             head += `<link rel="stylesheet" href="${c.src}" />`;
         } else {
-            head += `<link rel="stylesheet" href="./static/${c.src}" />`;
+            head += `<link rel="stylesheet" href="/static/${c.src}" />`;
         }
         head += '\n    ';
     }

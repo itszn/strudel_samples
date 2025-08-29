@@ -1,6 +1,7 @@
 import { h, Component } from 'preact';
 import { html } from 'htm/preact';
-import { saveSamplePack } from '../utils/storage.js';
+import { saveSamplePack, getSamplePacks } from '../utils/storage.js';
+import { loadSamplePackFromUrl } from '../utils/sampleUtils.js';
 
 export default class ImportPackDialog extends Component {
   constructor(props) {
@@ -24,49 +25,25 @@ export default class ImportPackDialog extends Component {
     this.setState({ loading: true, error: null });
 
     try {
-      const response = await fetch(jsonUrl);
-      if (!response.ok) {
-        throw new Error(`http ${response.status}: ${response.statusText}`);
-      }
+      const packData = await loadSamplePackFromUrl(jsonUrl);
       
-      const data = await response.json();
-      const baseUrl = data._base || '';
-      const samples = [];
-
-      // parse sample definitions - one entry per sample set
-      for (const [sampleName, sampleDef] of Object.entries(data)) {
-        if (sampleName === '_base') continue;
-
-        if (typeof sampleDef === 'string') {
-          // single file
-          samples.push({
-            name: sampleName,
-            files: [baseUrl + sampleDef]
-          });
-        } else if (Array.isArray(sampleDef)) {
-          // multiple files
-          samples.push({
-            name: sampleName,
-            files: sampleDef.map(file => baseUrl + file)
-          });
-        }
-      }
-
       // create pack metadata
-      const sampleNames = Object.keys(data).filter(key => key !== '_base');
       const pack = {
         url: jsonUrl,
         name: this.extractPackName(jsonUrl),
-        baseUrl,
-        samples,
-        sampleCount: samples.length,
-        sampleNames // save sample names for search
+        baseUrl: packData.baseUrl,
+        samples: packData.samples,
+        sampleCount: packData.samples.length,
+        sampleNames: packData.sampleNames
       };
 
       // save to localStorage
       const saved = saveSamplePack(pack);
       if (saved) {
-        this.props.onImportComplete(pack); // pass pack to view it immediately
+        // get the saved pack with proper ID to ensure routing works
+        const savedPacks = getSamplePacks();
+        const savedPack = savedPacks.find(p => p.name === pack.name);
+        this.props.onImportComplete(savedPack || pack);
       } else {
         throw new Error('failed to save pack to localStorage');
       }
@@ -109,10 +86,14 @@ export default class ImportPackDialog extends Component {
         }
       }
       
-      // fallback: extract filename
-      const urlParts = url.split('/');
-      const filename = urlParts[urlParts.length - 1];
-      return filename.replace('.json', '') || 'unnamed pack';
+      // fallback: remove protocol and filename
+      let cleanUrl = url.replace(/^https?:\/\//, ''); // remove http/https
+      const filename = cleanUrl.split('/').pop();
+      if (filename && (filename.includes('.json') || filename.includes('.'))) {
+        // remove filename if it looks like a file
+        cleanUrl = cleanUrl.replace('/' + filename, '');
+      }
+      return cleanUrl || 'unnamed pack';
     } catch {
       return 'unnamed pack';
     }

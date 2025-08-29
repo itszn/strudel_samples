@@ -47,14 +47,20 @@ export default class SamplePackViewer extends Component {
     });
   }
 
-  handleSampleClick = async (sampleName) => {
-    try {
-      await navigator.clipboard.writeText(sampleName);
-      // set anchor for the sample
-      window.location.hash = `#${sampleName}`;
-    } catch (error) {
-      console.error('failed to copy to clipboard:', error);
+  handleSampleClick = async (sampleName, e) => {
+    e.preventDefault(); // prevent navigation
+    
+    // copy to clipboard if available
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(sampleName);
+      } catch (error) {
+        console.error('failed to copy to clipboard:', error);
+      }
     }
+    
+    // set anchor manually since we prevented default
+    window.location.hash = sampleName;
   }
 
   generateSamplesCode = (pack) => {
@@ -202,13 +208,14 @@ export default class SamplePackViewer extends Component {
               ${filteredSamples.map((sample, i) => html`
                 <tr key=${i} id=${sample.name}>
                   <td class="sample-name">
-                    <button 
-                      onClick=${() => this.handleSampleClick(sample.name)}
-                      class="sample-name-btn"
+                    <a 
+                      href=${`#${sample.name}`}
+                      onClick=${(e) => this.handleSampleClick(sample.name, e)}
+                      class="sample-name-link"
                       title="click to copy name"
                     >
                       ${sample.name}
-                    </button>
+                    </a>
                   </td>
                   <td class="sample-count">${sample.files.length}</td>
                   <td class="sample-actions">

@@ -1,81 +1,26 @@
-import { h, Component } from 'preact';
+import { h } from 'preact';
 import { html } from 'htm/preact';
-import SamplePackList from './components/SamplePackList.js';
-import SamplePackViewer from './components/SamplePackViewer.js';
-import ImportPackDialog from './components/ImportPackDialog.js';
+import { LocationProvider, ErrorBoundary, Router, Route } from 'preact-iso';
+import Home from './routes/Home.js';
+import PackView from './routes/PackView.js';
+import Import from './routes/Import.js';
+import Search from './routes/Search.js';
+import NotFound from './routes/NotFound.js';
 
-const VIEWS = {
-  PACK_LIST: 'pack_list',
-  PACK_VIEWER: 'pack_viewer',
-  IMPORT_DIALOG: 'import_dialog'
-};
-
-export default class App extends Component {
-  constructor(props) {
-    super(props);
-    this.state = {
-      currentView: VIEWS.PACK_LIST,
-      selectedPack: null,
-      showImportDialog: false
-    };
-  }
-
-  handleImportNew = () => {
-    this.setState({ showImportDialog: true });
-  }
-
-  handleImportComplete = (pack) => {
-    this.setState({ 
-      showImportDialog: false,
-      currentView: VIEWS.PACK_VIEWER,
-      selectedPack: pack
-    });
-  }
-
-  handleImportCancel = () => {
-    this.setState({ showImportDialog: false });
-  }
-
-  handleViewPack = (pack) => {
-    this.setState({ 
-      selectedPack: pack,
-      currentView: VIEWS.PACK_VIEWER
-    });
-  }
-
-  handleBackToPacks = () => {
-    this.setState({ 
-      currentView: VIEWS.PACK_LIST,
-      selectedPack: null
-    });
-  }
-
-  render() {
-    const { currentView, selectedPack, showImportDialog } = this.state;
-
-    return html`
-      <div class="app">
-        ${currentView === VIEWS.PACK_LIST && html`
-          <${SamplePackList}
-            onViewPack=${this.handleViewPack}
-            onImportNew=${this.handleImportNew}
-          />
-        `}
-
-        ${currentView === VIEWS.PACK_VIEWER && selectedPack && html`
-          <${SamplePackViewer}
-            pack=${selectedPack}
-            onBack=${this.handleBackToPacks}
-          />
-        `}
-
-        ${showImportDialog && html`
-          <${ImportPackDialog}
-            onImportComplete=${this.handleImportComplete}
-            onCancel=${this.handleImportCancel}
-          />
-        `}
-      </div>
-    `;
-  }
+export default function App() {
+  return html`
+    <${LocationProvider}>
+      <${ErrorBoundary}>
+        <div class="app">
+          <${Router}>
+            <${Home} path="/" />
+            <${Route} path="/pack/:id" component=${PackView} />
+            <${Import} path="/import" />
+            <${Search} path="/search" />
+            <${NotFound} default />
+          </>
+        </div>
+      <//>
+    <//>
+  `;
 }
