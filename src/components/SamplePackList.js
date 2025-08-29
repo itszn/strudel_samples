@@ -6,7 +6,9 @@ export default class SamplePackList extends Component {
   constructor(props) {
     super(props);
     this.state = {
-      packs: []
+      packs: [],
+      searchQuery: '',
+      filteredPacks: []
     };
   }
 
@@ -23,7 +25,42 @@ export default class SamplePackList extends Component {
       }
       return a.name.localeCompare(b.name);
     });
-    this.setState({ packs });
+    this.setState({ packs }, () => {
+      this.filterPacks();
+    });
+  }
+
+  filterPacks = () => {
+    const { packs, searchQuery } = this.state;
+    
+    if (!searchQuery.trim()) {
+      this.setState({ filteredPacks: packs });
+      return;
+    }
+
+    const query = searchQuery.toLowerCase();
+    const filtered = packs.filter(pack => {
+      // search pack name
+      if (pack.name.toLowerCase().includes(query)) {
+        return true;
+      }
+      // search sample names within pack
+      if (pack.sampleNames && pack.sampleNames.some(sampleName => 
+        sampleName.toLowerCase().includes(query)
+      )) {
+        return true;
+      }
+      return false;
+    });
+
+    this.setState({ filteredPacks: filtered });
+  }
+
+  handleSearchChange = (e) => {
+    const searchQuery = e.target.value;
+    this.setState({ searchQuery }, () => {
+      this.filterPacks();
+    });
   }
 
   handleToggleFavorite = (packId) => {
@@ -43,7 +80,7 @@ export default class SamplePackList extends Component {
   }
 
   render() {
-    const { packs } = this.state;
+    const { filteredPacks, searchQuery } = this.state;
     const { onImportNew } = this.props;
 
     return html`
@@ -55,7 +92,17 @@ export default class SamplePackList extends Component {
           </button>
         </div>
 
-        ${packs.length === 0 && html`
+        <div class="search-section">
+          <input
+            type="text"
+            value=${searchQuery}
+            onChange=${this.handleSearchChange}
+            placeholder="search packs or samples..."
+            class="search-input"
+          />
+        </div>
+
+        ${filteredPacks.length === 0 && !searchQuery && html`
           <div class="empty-state">
             <p>no sample packs imported yet</p>
             <button onClick=${onImportNew} class="import-btn">
@@ -64,7 +111,13 @@ export default class SamplePackList extends Component {
           </div>
         `}
 
-        ${packs.length > 0 && html`
+        ${filteredPacks.length === 0 && searchQuery && html`
+          <div class="empty-state">
+            <p>no packs match "${searchQuery}"</p>
+          </div>
+        `}
+
+        ${filteredPacks.length > 0 && html`
           <table class="packs-table">
             <thead>
               <tr>
@@ -76,7 +129,7 @@ export default class SamplePackList extends Component {
               </tr>
             </thead>
             <tbody>
-              ${packs.map(pack => html`
+              ${filteredPacks.map(pack => html`
                 <tr key=${pack.id} class=${pack.favorite ? 'favorite' : ''}>
                   <td>
                     <button 

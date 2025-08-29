@@ -53,12 +53,14 @@ export default class ImportPackDialog extends Component {
       }
 
       // create pack metadata
+      const sampleNames = Object.keys(data).filter(key => key !== '_base');
       const pack = {
         url: jsonUrl,
         name: this.extractPackName(jsonUrl),
         baseUrl,
         samples,
-        sampleCount: samples.length
+        sampleCount: samples.length,
+        sampleNames // save sample names for search
       };
 
       // save to localStorage
@@ -78,13 +80,14 @@ export default class ImportPackDialog extends Component {
   extractPackName = (url) => {
     try {
       if (url.includes('raw.githubusercontent.com')) {
-        // parse github raw urls: https://raw.githubusercontent.com/user/repo/branch/path
+        // parse github raw urls: https://raw.githubusercontent.com/user/repo/branch-or-ref/path
         const parts = url.split('/');
         const userIndex = parts.findIndex(p => p === 'raw.githubusercontent.com') + 1;
         if (userIndex < parts.length - 2) {
           const user = parts[userIndex];
           const repo = parts[userIndex + 1];
-          const pathParts = parts.slice(userIndex + 3); // skip branch
+          // skip branch/ref part (could be 'main', 'refs/heads/main', etc)
+          const pathParts = parts.slice(userIndex + 3);
           
           // remove filename
           const filename = pathParts[pathParts.length - 1];
@@ -92,8 +95,14 @@ export default class ImportPackDialog extends Component {
             pathParts.pop();
           }
           
-          if (pathParts.length > 0) {
-            return `${user}/${repo}/${pathParts.join('/')}`;
+          // filter out branch references like 'refs', 'heads'
+          const cleanPathParts = pathParts.filter(part => 
+            part !== 'refs' && part !== 'heads' && part !== 'main' && 
+            part !== 'master' && !part.match(/^[a-f0-9]{40}$/)
+          );
+          
+          if (cleanPathParts.length > 0) {
+            return `${user}/${repo}/${cleanPathParts.join('/')}`;
           } else {
             return `${user}/${repo}`;
           }

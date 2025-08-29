@@ -1,3 +1,76 @@
+/* SEARCH STYLES */
+.search-section {
+  margin-bottom: 20px;
+}
+
+.search-input {
+  width: 100%;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #00ff00;
+  padding: 12px;
+  font-family: inherit;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #00ff88;
+}
+
+.search-input::placeholder {
+  color: #666;
+}
+
+/* CODE BLOCK STYLES */
+.code-block {
+  background: #0a0a0a;
+  border: 1px solid #333;
+  border-radius: 6px;
+  margin: 20px 0;
+}
+
+.code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #1a1a1a;
+  border-bottom: 1px solid #333;
+  border-radius: 6px 6px 0 0;
+  color: #888;
+  font-size: 0.85em;
+}
+
+.copy-code-btn {
+  background: #333;
+  color: #00ff00;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-family: inherit;
+  border-radius: 3px;
+  font-size: 0.8em;
+}
+
+.copy-code-btn:hover {
+  background: #444;
+}
+
+.code-content {
+  padding: 12px;
+  margin: 0;
+  font-family: 'Monaco', 'Menlo', monospace;
+  color: #00ff88;
+  font-size: 0.9em;
+  overflow-x: auto;
+}
+
+.code-content code {
+  color: inherit;
+}
+
 body {
   font-family: 'Monaco', 'Menlo', monospace;
   background: #0a0a0a;
@@ -271,8 +344,25 @@ h1, h2 {
 }
 
 .sample-name {
+  padding: 0;
+}
+
+.sample-name-btn {
+  background: none;
+  border: none;
   color: #00ff88;
   font-weight: bold;
+  cursor: pointer;
+  padding: 4px 0;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+  width: 100%;
+}
+
+.sample-name-btn:hover {
+  color: #00ffaa;
+  text-decoration: underline;
 }
 
 .sample-count {
@@ -411,4 +501,21 @@ h1, h2 {
 .import-btn:disabled {
   background: #555;
   cursor: not-allowed;
+}
+
+/* ERROR PAGE STYLES */
+.error-page {
+  text-align: center;
+  padding: 40px;
+  color: #888;
+}
+
+.error-page h1 {
+  color: #ff6666;
+  margin-bottom: 20px;
+}
+
+.error-page p {
+  margin-bottom: 30px;
+  font-size: 1.1em;
 }

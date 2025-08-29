@@ -7,15 +7,18 @@
     "build": "/bin/bash -c 'npm run pre-build && mkdir -p dist && time node --no-deprecation build.cjs'",
     "pre-build": "echo 'no pre-build needed'",
     "watch": "DEV_BUILD=1 nodemon -w src -w static -w build.cjs -w package.json -w html -e js,html,css,mjs -x npm run build -i src/config.js",
-    "run": "cd ./dist && reload -p 8081",
+    "run": "node src/server.js",
     "dev": "npm run watch & npm run run"
   },
   "type": "module",
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "express": "^5.1.0",
     "htm": "^3.1.1",
-    "preact": "^10.23.2"
+    "preact": "^10.23.2",
+    "preact-iso": "^2.10.0",
+    "watch": "^1.0.2"
   },
   "devDependencies": {
     "@babel/core": "^7.24.0",
