@@ -83,7 +83,7 @@ export default class SamplePackList extends Component {
 
   handlePackClick = (e, pack) => {
     if (e && e.ctrlKey) {
-      const href = `/pack/${encodeURIComponent(pack?.id || '')}`;
+      const href = `/pack/${encodeURIComponent(pack?.id || '').replace(/%2F/gi, '/')}`;
       try {
         window.open(href, '_blank', 'noopener,noreferrer');
       } catch (err) {
@@ -116,7 +116,7 @@ export default class SamplePackList extends Component {
           <input
             type="text"
             value=${searchQuery}
-            onChange=${this.handleSearchChange}
+            onInput=${this.handleSearchChange}
             placeholder="search packs or samples..."
             class="search-input"
           />

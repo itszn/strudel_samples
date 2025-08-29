@@ -149,7 +149,7 @@ export default class GlobalSampleSearch extends Component {
           <input
             type="text"
             value=${searchQuery}
-            onChange=${this.handleSearchChange}
+            onInput=${this.handleSearchChange}
             placeholder="search samples across all packs..."
             class="search-input"
           />

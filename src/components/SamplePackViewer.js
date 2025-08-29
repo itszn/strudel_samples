@@ -254,7 +254,7 @@ export default class SamplePackViewer extends Component {
           <input
             type="text"
             value=${searchQuery}
-            onChange=${this.handleSearchChange}
+            onInput=${this.handleSearchChange}
             placeholder="search samples in this pack..."
             class="search-input"
           />

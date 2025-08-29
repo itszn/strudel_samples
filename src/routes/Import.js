@@ -7,7 +7,7 @@ export default function Import() {
   const location = useLocation();
 
   const handleImportComplete = (pack) => {
-    location.route(`/pack/${encodeURIComponent(pack.id)}`);
+    location.route(`/pack/${encodeURIComponent(pack.id).replace(/%2F/gi, '/')}`);
   }
 
   const handleCancel = () => {
