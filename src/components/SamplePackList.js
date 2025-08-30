@@ -96,7 +96,7 @@ export default class SamplePackList extends Component {
 
   render() {
     const { filteredPacks, searchQuery } = this.state;
-    const { onImportNew, onGlobalSearch } = this.props;
+    const { onImportNew, onGlobalSearch, onFavorites } = this.props;
 
     return html`
       <div class="pack-list-container">
@@ -105,6 +105,9 @@ export default class SamplePackList extends Component {
           <div class="header-buttons">
             <button onClick=${onGlobalSearch} class="search-btn">
               search all samples
+            </button>
+            <button onClick=${onFavorites} class="search-btn">
+              favorite samples
             </button>
             <button onClick=${onImportNew} class="import-btn">
               import new pack

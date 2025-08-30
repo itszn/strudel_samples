@@ -9,7 +9,8 @@ export default class ImportPackDialog extends Component {
     this.state = {
       jsonUrl: '',
       loading: false,
-      error: null
+      error: null,
+      sharePublic: true
     };
   }
 
@@ -40,6 +41,25 @@ export default class ImportPackDialog extends Component {
       // save to localStorage
       const saved = saveSamplePack(pack);
       if (saved) {
+        // optionally submit url for public listing
+        if (this.state.sharePublic) {
+          try {
+            fetch('/api/samples/submit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ url: jsonUrl })
+            }).then(res => {
+              if (!res.ok) {
+                throw new Error(`http ${res.status}`);
+              }
+            }).catch(err => {
+              console.warn('submit url failed:', err);
+            });
+          } catch (submitErr) {
+            console.warn('failed to schedule submit url:', submitErr);
+          }
+        }
+
         // get the saved pack with proper ID to ensure routing works
         const savedPacks = getSamplePacks();
         const savedPack = savedPacks.find(p => p.name === pack.name);
@@ -101,7 +121,7 @@ export default class ImportPackDialog extends Component {
 
   render() {
     const { onCancel } = this.props;
-    const { jsonUrl, loading, error } = this.state;
+    const { jsonUrl, loading, error, sharePublic } = this.state;
 
     return html`
       <div class="dialog-overlay">
@@ -123,6 +143,20 @@ export default class ImportPackDialog extends Component {
                 required
               />
             </label>
+
+            <div class="checkbox-row">
+              <input
+                id="share-public"
+                type="checkbox"
+                class="checkbox-input"
+                checked=${sharePublic}
+                disabled=${loading}
+                onChange=${(e) => this.setState({ sharePublic: e.target.checked })}
+              />
+              <label for="share-public" class="checkbox-label">
+                share publicly (permission to list on main index)
+              </label>
+            </div>
 
             ${error && html`
               <div class="error">

@@ -9,7 +9,7 @@
     "watch": "DEV_BUILD=1 nodemon -w src -w static -w build.cjs -w package.json -w html -e js,html,css,mjs -x npm run build -i src/config.js",
     "run": "node src/server.js",
     "dev": "npm run watch & npm run run",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "rm -r ./dist/*; npm run build && wrangler deploy"
   },
   "type": "module",
   "author": "",

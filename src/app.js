@@ -5,6 +5,7 @@ import Home from './routes/Home.js';
 import PackView from './routes/PackView.js';
 import Import from './routes/Import.js';
 import Search from './routes/Search.js';
+import Favorites from './routes/Favorites.js';
 import NotFound from './routes/NotFound.js';
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
             <${Route} path="/pack/:id*" component=${PackView} />
             <${Import} path="/import" />
             <${Search} path="/search" />
+            <${Favorites} path="/favorites" />
             <${NotFound} default />
           </>
         </div>

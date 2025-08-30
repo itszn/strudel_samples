@@ -1,7 +1,8 @@
 import { h, Component } from 'preact';
 import { html } from 'htm/preact';
-import { getAllPacksMerged } from '../utils/packs.js';
-import { getAllSamplesFromPacks, loadSamplePackFromUrl } from '../utils/sampleUtils.js';
+import { isSampleFavorite, toggleSampleFavorite } from '../utils/sampleFavorites.js';
+import { generateSamplesCode, getAllPacksMerged } from '../utils/packs.js';
+import { getAllSamplesFromPacks, loadSamplePackFromUrl, copyTextToClipboard } from '../utils/sampleUtils.js';
 
 export default class GlobalSampleSearch extends Component {
   constructor(props) {
@@ -179,6 +180,7 @@ export default class GlobalSampleSearch extends Component {
           <table class="global-samples-table">
             <thead>
               <tr>
+                <th>fav</th>
                 <th>sample</th>
                 <th>pack</th>
                 <th>link</th>
@@ -192,8 +194,24 @@ export default class GlobalSampleSearch extends Component {
                 
                 return html`
                   <tr key=${i}>
-                    <td class="sample-name">${sample.name}</td>
-                    <td class="pack-name">${sample.packName}</td>
+                    <td>
+                      <button 
+                        onClick=${() => { toggleSampleFavorite(sample.packId, sample.name); this.setState({}); }}
+                        class=${`star-btn ${isSampleFavorite(sample.packId, sample.name) ? 'starred' : ''}`}
+                        title=${isSampleFavorite(sample.packId, sample.name) ? 'unfavorite' : 'favorite'}
+                      >
+                        ★
+                      </button>
+                    </td>
+                    <td class="sample-name">
+                      <button 
+                        onClick=${() => copyTextToClipboard(sample.name)}
+                        class="copy-btn"
+                        title="copy sample name"
+                      >📋</button>
+                      ${sample.name}
+                    </td>
+                    <td class="pack-name">${sample.packName}<br/><code>${generateSamplesCode(sample.pack)}</code></td>
                     <td class="sample-link">
                       <button 
                         onClick=${() => this.handleViewSample(sample)}

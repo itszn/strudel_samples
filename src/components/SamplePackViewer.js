@@ -1,5 +1,8 @@
 import { h, Component } from 'preact';
 import { html } from 'htm/preact';
+import { isSampleFavorite, toggleSampleFavorite } from '../utils/sampleFavorites.js';
+import { generateSamplesCode } from "../utils/packs.js"
+import { copyTextToClipboard } from '../utils/sampleUtils.js';
 
 export default class SamplePackViewer extends Component {
   constructor(props) {
@@ -50,60 +53,11 @@ export default class SamplePackViewer extends Component {
   handleSampleClick = async (sampleName, e) => {
     e.preventDefault(); // prevent navigation
     
-    // copy to clipboard if available
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      try {
-        await navigator.clipboard.writeText(sampleName);
-      } catch (error) {
-        console.error('failed to copy to clipboard:', error);
-      }
-    }
+    // copy to clipboard
+    await copyTextToClipboard(sampleName);
     
     // set anchor manually since we prevented default
     window.location.hash = sampleName;
-  }
-
-  generateSamplesCode = (pack) => {
-    const { url } = pack;
-    
-    if (url.includes('raw.githubusercontent.com')) {
-      // parse GitHub raw URL
-      const parts = url.split('/');
-      const hostIndex = parts.findIndex(p => p === 'raw.githubusercontent.com');
-      if (hostIndex !== -1) {
-        const user = parts[hostIndex + 1];
-        const repo = parts[hostIndex + 2];
-        const branchOrRefs = parts[hostIndex + 3];
-
-        if (user && repo && branchOrRefs) {
-          let branch = 'main';
-          let pathStartIndex;
-          if (branchOrRefs === 'refs' && parts[hostIndex + 4] === 'heads') {
-            branch = parts[hostIndex + 5] || 'main';
-            pathStartIndex = hostIndex + 6;
-          } else {
-            branch = branchOrRefs;
-            pathStartIndex = hostIndex + 4;
-          }
-
-          const filePath = parts.slice(pathStartIndex).join('/');
-          const isAtRepoRoot = filePath && !filePath.includes('/');
-
-          if (isAtRepoRoot) {
-            const userSlug = user.toLowerCase();
-            const repoSlug = repo.toLowerCase().replace(/[^a-z0-9-]/g, '-');
-            if (branch === 'main') {
-              return `samples('github:${userSlug}/${repoSlug}')`;
-            } else {
-              return `samples('github:${userSlug}/${repoSlug}/${branch}')`;
-            }
-          }
-        }
-      }
-    }
-    
-    // fallback to full url
-    return `samples('${url}')`;
   }
 
   getGithubViewUrl = (url) => {
@@ -138,7 +92,7 @@ export default class SamplePackViewer extends Component {
 
   handleCopyCode = async () => {
     const { pack } = this.props;
-    const code = this.generateSamplesCode(pack);
+    const code = generateSamplesCode(pack);
     // Try modern clipboard API first
     try {
       if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
@@ -246,7 +200,7 @@ export default class SamplePackViewer extends Component {
               copy
             </button>
           </div>
-          <pre class="code-content"><code>${this.generateSamplesCode(pack)}</code></pre>
+          <pre class="code-content"><code>${generateSamplesCode(pack)}</code></pre>
         </div>
         </div>
 
@@ -278,6 +232,7 @@ export default class SamplePackViewer extends Component {
           <table class="samples-table">
             <thead>
               <tr>
+                <th>fav</th>
                 <th>sample</th>
                 <th>files</th>
                 <th>actions</th>
@@ -286,7 +241,21 @@ export default class SamplePackViewer extends Component {
             <tbody>
               ${filteredSamples.map((sample, i) => html`
                 <tr key=${i} id=${sample.name}>
+                  <td>
+                    <button 
+                      onClick=${() => { toggleSampleFavorite(pack.id, sample.name); this.setState({}); }}
+                      class=${`star-btn ${isSampleFavorite(pack.id, sample.name) ? 'starred' : ''}`}
+                      title=${isSampleFavorite(pack.id, sample.name) ? 'unfavorite' : 'favorite'}
+                    >
+                      ★
+                    </button>
+                  </td>
                   <td class="sample-name">
+                    <button 
+                      onClick=${() => copyTextToClipboard(sample.name)}
+                      class="copy-btn"
+                      title="copy sample name"
+                    >📋</button>
                     <a 
                       href=${`#${sample.name}`}
                       onClick=${(e) => this.handleSampleClick(sample.name, e)}

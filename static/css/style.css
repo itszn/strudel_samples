@@ -317,9 +317,6 @@ h1, h2 {
   text-decoration: underline;
 }
 
-.controls {
-  /* remove centering and height since stop button is now fixed */
-}
 
 .stop-btn-fixed {
   position: fixed;
@@ -379,15 +376,16 @@ h1, h2 {
 
 .sample-name {
   padding: 0;
+  white-space: nowrap;
 }
 
 .sample-name-link {
   color: #00ff88;
   font-weight: bold;
   text-decoration: none;
-  padding: 4px 0;
-  display: block;
-  width: 100%;
+  padding: 0;
+  display: inline;
+  width: auto;
 }
 
 .sample-name-link:hover {
@@ -505,6 +503,24 @@ h1, h2 {
   color: #ff6666;
   padding: 10px;
   border-radius: 4px;
+}
+
+/* checkbox styling within import dialog */
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #00ff88;
+}
+
+.checkbox-input {
+  width: 16px;
+  height: 16px;
+  accent-color: #00ff88;
+}
+
+.checkbox-label {
+  color: #aaa;
 }
 
 .dialog-actions {
@@ -628,4 +644,28 @@ h1, h2 {
   display: flex;
   gap: 2px;
   flex-wrap: wrap;
+}
+
+/* COPY ICON BUTTON (inline, icon-only) */
+.copy-btn {
+  background: none;
+  border: none;
+  color: #888;
+  cursor: pointer;
+  padding: 0;
+  margin: 0 6px 0 0;
+  font: inherit;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+  transition: transform 120ms ease, color 150ms ease;
+  transform-origin: center;
+}
+
+.copy-btn:hover {
+  color: #00ff88;
+}
+
+.copy-btn:active {
+  transform: scale(0.85);
 }

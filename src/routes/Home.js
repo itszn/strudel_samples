@@ -18,11 +18,16 @@ export default function Home() {
     location.route('/search');
   };
 
+  const handleFavorites = () => {
+    location.route('/favorites');
+  };
+
   return html`
     <${SamplePackList}
       onViewPack=${handleViewPack}
       onImportNew=${handleImportNew}
       onGlobalSearch=${handleGlobalSearch}
+      onFavorites=${handleFavorites}
     />
   `;
 }

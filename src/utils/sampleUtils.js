@@ -51,6 +51,7 @@ export function getAllSamplesFromPacks(packs) {
       for (const sampleName of pack.sampleNames) {
         allSamples.push({
           name: sampleName,
+          pack: pack,
           packName: pack.name,
           packId: pack.id,
           packUrl: pack.url
@@ -60,4 +61,37 @@ export function getAllSamplesFromPacks(packs) {
   }
   
   return allSamples;
+}
+
+// Copy arbitrary text to the clipboard with a fallback for older browsers
+export async function copyTextToClipboard(text) {
+  try {
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+  } catch (_) {
+    // fall back to legacy method
+  }
+
+  try {
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.setAttribute('readonly', '');
+    textarea.style.position = 'fixed';
+    textarea.style.top = '0';
+    textarea.style.left = '0';
+    textarea.style.opacity = '0';
+    textarea.style.pointerEvents = 'none';
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    const successful = document.execCommand('copy');
+    document.body.removeChild(textarea);
+    if (!successful) {
+      throw new Error('execCommand copy failed');
+    }
+  } catch (error) {
+    console.error('failed to copy text:', error);
+  }
 }

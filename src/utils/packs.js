@@ -65,4 +65,50 @@ export async function getAllPacksMerged() {
   return merged;
 }
 
+export function generateSamplesCode (pack) {
+    const { url } = pack;
+    
+    if (url.includes('raw.githubusercontent.com')) {
+      // parse GitHub raw URL
+      const parts = url.split('/');
+      const hostIndex = parts.findIndex(p => p === 'raw.githubusercontent.com');
+      if (hostIndex !== -1) {
+        const user = parts[hostIndex + 1];
+        const repo = parts[hostIndex + 2];
+        const branchOrRefs = parts[hostIndex + 3];
 
+        if (user && repo && branchOrRefs) {
+          let branch = 'main';
+          let pathStartIndex;
+          if (branchOrRefs === 'refs' && parts[hostIndex + 4] === 'heads') {
+            branch = parts[hostIndex + 5] || 'main';
+            pathStartIndex = hostIndex + 6;
+          } else {
+            branch = branchOrRefs;
+            pathStartIndex = hostIndex + 4;
+          }
+
+          const filePath = parts.slice(pathStartIndex).join('/');
+          const isAtRepoRoot = filePath && !filePath.includes('/');
+          console.log('filePath', filePath);
+          const fileDir = filePath ? filePath.split('/').slice(0, -1).join('/') : '';
+          const fileName = filePath ? filePath.split('/').pop() : '';
+          const isStrudelJson = fileName === 'strudel.json';
+
+          if (isStrudelJson) {
+            const userSlug = user.toLowerCase();
+            const repoSlug = repo.toLowerCase().replace(/[^a-z0-9-]/g, '-');
+            const fileDirPart = fileDir ? `/${fileDir}` : '';
+            if (branch === 'main' && fileDir == '') {
+              return `samples('github:${userSlug}/${repoSlug}')`;
+            } else {
+              return `samples('github:${userSlug}/${repoSlug}/${branch}${fileDirPart}')`;
+            }
+          }
+        }
+      }
+    }
+    
+    // fallback to full url
+    return `samples('${url}')`;
+  }
