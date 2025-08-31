@@ -307,6 +307,11 @@ h1, h2 {
   color: #ffaa00;
 }
 
+.main-link {
+  color: #00ff88;
+
+}
+
 .github-file-link {
   color: #00ff88;
   text-decoration: none;

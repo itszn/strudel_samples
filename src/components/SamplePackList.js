@@ -101,7 +101,7 @@ export default class SamplePackList extends Component {
     return html`
       <div class="pack-list-container">
         <div class="pack-list-header">
-          <h1>sample packs</h1>
+          <h1><a href="https://strudel.cc/learn/samples/" target="_blank" class="main-link" rel="noopener noreferrer">strudel.json</a> sample packs</h1>
           <div class="header-buttons">
             <button onClick=${onGlobalSearch} class="search-btn">
               search all samples
@@ -114,6 +114,7 @@ export default class SamplePackList extends Component {
             </button>
           </div>
         </div>
+        <p>this is a collection of all publicly known strudel.json sample packs. if you want to share a new one with us, <a href="/import" class="main-link">import it!</a></p>
 
         <div class="search-section">
           <input
