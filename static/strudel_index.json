@@ -3505,6 +3505,36 @@
     ]
   },
   {
+    "url": "https://sound.intercrap.com/strudel/mellotron/strudel.json",
+    "name": "sound.intercrap.com/strudel/mellotron",
+    "samples": [
+      "8Choir",
+      "Bassoon",
+      "Cello",
+      "CombinedChoir",
+      "GC3Brass",
+      "Gong",
+      "ItalianAccordion",
+      "M300A",
+      "M300B",
+      "MixedBrassB",
+      "MkIIChurchOrgan",
+      "MkIICombinedBrass",
+      "MkIIFlute",
+      "MkIIViolins",
+      "Orchestra",
+      "StJohnsOrgan",
+      "StringSection",
+      "TenorAltoSax",
+      "TenorSax",
+      "Trombone",
+      "TromboneTrumpet",
+      "Trumpet",
+      "Vibes",
+      "Woodwind2"
+    ]
+  },
+  {
     "url": "https://raw.githubusercontent.com/superbuggy/samples/refs/heads/main/strudel.json",
     "name": "superbuggy/samples",
     "samples": [

@@ -20,10 +20,13 @@ export default class SamplePackList extends Component {
 
   loadPacks = async () => {
     const packs = await getAllPacksMerged();
-    // sort: favorites first, then by name
+    // sort: favorites first, then by sample count (desc), then name
     packs.sort((a, b) => {
       if (a.favorite !== b.favorite) {
-        return b.favorite - a.favorite; // favorites first
+        return Number(b.favorite) - Number(a.favorite); // favorites first
+      }
+      if (a.sampleCount !== b.sampleCount) {
+        return b.sampleCount - a.sampleCount; // higher sample count first
       }
       return a.name.localeCompare(b.name);
     });
