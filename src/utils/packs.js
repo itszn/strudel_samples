@@ -20,10 +20,12 @@ async function loadPreloadedPacks() {
           id,
           name: item.name,
           url: item.url,
+          fetch_url: item.fetch_url,
           sampleNames,
           sampleCount: sampleNames.length,
           favorite: false,
           source: 'preloaded',
+          builtin: item.builtin || false,
         };
       });
     } catch (error) {
@@ -67,6 +69,9 @@ export async function getAllPacksMerged() {
 
 export function generateSamplesCode (pack) {
     const { url } = pack;
+    if (pack.builtin) {
+      return '// These samples are already included in Strudel';
+    }
     
     if (url.includes('raw.githubusercontent.com')) {
       // parse GitHub raw URL

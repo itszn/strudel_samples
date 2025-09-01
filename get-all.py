@@ -144,6 +144,8 @@ def load_existing(path: str) -> dict[str, dict]:
         keep = {'url': url, 'name': name}
         if 'samples' in e: keep['samples'] = e['samples']
         if e.get('broken') is True: keep['broken'] = True  # preserve broken:true
+        if e.get('builtin') is True: keep['builtin'] = True
+        if e.get('_base'): keep['_base'] = e['_base']
         out[name] = keep
     return out
 
@@ -160,7 +162,7 @@ def parse_raw_url_any(u: str) -> t.Optional[tuple[str, str, str, str]]:
     return None
 
 def upsert_entry(owner: str, repo: str, path: str, branch: str,
-                 existing: dict[str, dict], branch_cache: dict[str, str]) -> None:
+                 existing: dict[str, dict], branch_cache: dict[str, str], base=None) -> None:
     default_branch = get_default_branch(owner, repo, branch_cache)
     url = build_raw_url(owner, repo, default_branch, path)
     name = make_name(owner, repo, path)
@@ -182,7 +184,7 @@ def upsert_entry(owner: str, repo: str, path: str, branch: str,
             print(f'[skip] invalid json in {url}', file=sys.stderr)
         return
 
-    if not isinstance(data, dict) or '_base' not in data:
+    if not isinstance(data, dict) or ('_base' not in data and not base):
         if name in existing:
             print(f'[preserve] missing `_base` in {url}', file=sys.stderr)
         else:
@@ -192,11 +194,13 @@ def upsert_entry(owner: str, repo: str, path: str, branch: str,
     samples = extract_samples(data)
     broken_true = existing.get(name, {}).get('broken') is True
     entry = {'url': url, 'name': name, 'samples': samples}
+    if base:
+        entry['_base'] = base
     if broken_true:
         entry['broken'] = True
     existing[name] = entry
 
-def upsert_generic_url(u: str, existing: dict[str, dict]) -> None:
+def upsert_generic_url(u: str, existing: dict[str, dict], base=None) -> None:
     # fetch as-is; validate json + _base; name = domain + dir path
     name = make_non_github_name(u)
 
@@ -217,7 +221,7 @@ def upsert_generic_url(u: str, existing: dict[str, dict]) -> None:
             print(f'[skip] invalid json in {u}', file=sys.stderr)
         return
 
-    if not isinstance(data, dict) or '_base' not in data:
+    if not isinstance(data, dict) or ('_base' not in data and not base):
         if name in existing:
             print(f'[preserve] missing `_base` in {u}', file=sys.stderr)
         else:
@@ -227,6 +231,8 @@ def upsert_generic_url(u: str, existing: dict[str, dict]) -> None:
     samples = extract_samples(data)
     broken_true = existing.get(name, {}).get('broken') is True
     entry = {'url': u, 'name': name, 'samples': samples}
+    if base:
+        entry['_base'] = base
     if broken_true:
         entry['broken'] = True
     existing[name] = entry
@@ -270,7 +276,7 @@ def run_search_mode(out_path: str) -> int:
     print(f'final: {len(existing)} entries', file=sys.stderr)
     return 0
 
-def run_single_url_mode(url: str, out_path: str) -> int:
+def run_single_url_mode(url: str, out_path: str, base=None) -> int:
     existing = load_existing(out_path)
     print(f'loaded {len(existing)} existing entries', file=sys.stderr)
 
@@ -279,10 +285,10 @@ def run_single_url_mode(url: str, out_path: str) -> int:
         owner, repo, branch, path = parsed
         # no filename restriction in url mode
         branch_cache: dict[str, str] = {}
-        upsert_entry(owner, repo, path, branch, existing, branch_cache)
+        upsert_entry(owner, repo, path, branch, existing, branch_cache, base=base)
     else:
         # non-github arbitrary json url
-        upsert_generic_url(url, existing)
+        upsert_generic_url(url, existing, base=base)
 
     write_final(existing, out_path)
     print(f'final: {len(existing)} entries', file=sys.stderr)
@@ -291,11 +297,12 @@ def run_single_url_mode(url: str, out_path: str) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description='index strudel.json files across github or upsert a single url')
     ap.add_argument('--url', help='a specific json url. if github raw, normalized to default branch; otherwise used as-is')
+    ap.add_argument('--base', help='a base url for the json data in the provided url')
     ap.add_argument('--out', default=OUTFILE, help=f'output index file (default: {OUTFILE})')
     args = ap.parse_args()
 
     if args.url:
-        return run_single_url_mode(args.url.strip(), args.out)
+        return run_single_url_mode(args.url.strip(), args.out, base=args.base)
     return run_search_mode(args.out)
 
 if __name__ == '__main__':

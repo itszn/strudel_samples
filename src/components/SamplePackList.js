@@ -25,6 +25,9 @@ export default class SamplePackList extends Component {
       if (a.favorite !== b.favorite) {
         return Number(b.favorite) - Number(a.favorite); // favorites first
       }
+      if (a.builtin !== b.builtin) {
+        return Number(b.builtin) - Number(a.builtin); // builtin first
+      }
       if (a.sampleCount !== b.sampleCount) {
         return b.sampleCount - a.sampleCount; // higher sample count first
       }

@@ -69,7 +69,7 @@ export default class GlobalSampleSearch extends Component {
     this.setState({ loadingSample: sample.name });
 
     try {
-      const packData = await loadSamplePackFromUrl(sample.packUrl);
+      const packData = await loadSamplePackFromUrl(sample.pack.fetch_url || sample.pack.url);
       this.setState(prevState => ({
         loadedPacks: {
           ...prevState.loadedPacks,

@@ -32,7 +32,7 @@ export default class FavoriteSamples extends Component {
         pack: pack,
         packName: pack.name,
         packId: pack.id,
-        packUrl: pack.url
+        packUrl: pack.fetch_url || pack.url
       });
     }
     // sort by pack then sample

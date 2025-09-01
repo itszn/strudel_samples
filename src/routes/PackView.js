@@ -28,7 +28,8 @@ export default function PackView({ params }) {
       // if preloaded and missing samples, lazy load now
       if (!found.samples || found.samples.length === 0) {
         try {
-          const data = await loadSamplePackFromUrl(found.url);
+          console.log('loading pack samples:', found.fetch_url, found.url);
+          const data = await loadSamplePackFromUrl(found.fetch_url || found.url);
           found.samples = data.samples;
           found.sampleCount = data.samples.length;
         } catch (e) {
