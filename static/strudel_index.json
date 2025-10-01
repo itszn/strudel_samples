@@ -877,6 +877,31 @@
     ]
   },
   {
+    "url": "https://raw.githubusercontent.com/felixroos/estuary-samples/refs/heads/main/strudel.json",
+    "name": "felixroos/estuary-samples",
+    "samples": [
+      "acordeon",
+      "altavoz",
+      "bajo",
+      "cbow",
+      "coffee",
+      "contratiempos",
+      "cpluck",
+      "cuerdas",
+      "efecto",
+      "flbass",
+      "guira",
+      "jamblock",
+      "quinto",
+      "sprvibe",
+      "tarola",
+      "teclado",
+      "tumba",
+      "ukulele",
+      "vgut"
+    ]
+  },
+  {
     "url": "https://raw.githubusercontent.com/felixroos/samples/refs/heads/main/strudel.json",
     "name": "felixroos/samples",
     "samples": [
@@ -989,6 +1014,14 @@
     ]
   },
   {
+    "url": "https://raw.githubusercontent.com/jessicaaaaaaaaaaaa/strudel-samples/refs/heads/main/strudel.json",
+    "name": "jessicaaaaaaaaaaaa/strudel-samples",
+    "samples": [
+      "machinery",
+      "riff"
+    ]
+  },
+  {
     "url": "https://raw.githubusercontent.com/jpalcala/tidal/refs/heads/main/strudel.json",
     "name": "jpalcala/tidal",
     "samples": [
@@ -1036,6 +1069,20 @@
       "finger",
       "idm",
       "jungle"
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/kyrsive/gc-glitches/refs/heads/main/strudel.json",
+    "name": "kyrsive/gc-glitches",
+    "samples": [
+      "gglitch"
+    ]
+  },
+  {
+    "url": "https://raw.githubusercontent.com/kyrsive/gc-wavetables/refs/heads/main/strudel.json",
+    "name": "kyrsive/gc-wavetables",
+    "samples": [
+      "wt_glitchcool"
     ]
   },
   {
@@ -3536,7 +3583,6 @@
   },
   {
     "url": "https://strudel.cc/mridangam.json",
-    "fetch_url": "/static/builtin/mridangam.json",
     "name": "strudel.cc/mridangam",
     "samples": [
       "mridangam_ardha",
@@ -3557,7 +3603,6 @@
   },
   {
     "url": "https://strudel.cc/piano.json",
-    "fetch_url": "/static/builtin/piano.json",
     "name": "strudel.cc/piano",
     "samples": [
       "piano"
@@ -3566,7 +3611,6 @@
   },
   {
     "url": "https://strudel.cc/tidal-drum-machines.json",
-    "fetch_url": "/static/builtin/tidal-drum-machines.json",
     "name": "strudel.cc/tidal-drum-machines",
     "samples": [
       "AJKPercusyn_bd",
@@ -4258,7 +4302,6 @@
   },
   {
     "url": "https://strudel.cc/uzu-drumkit.json",
-    "fetch_url": "/static/builtin/uzu-drumkit.json",
     "name": "strudel.cc/uzu-drumkit",
     "samples": [
       "bd",
@@ -4282,7 +4325,6 @@
   },
   {
     "url": "https://strudel.cc/vcsl.json",
-    "fetch_url": "/static/builtin/vcsl.json",
     "name": "strudel.cc/vcsl",
     "samples": [
       "agogo",

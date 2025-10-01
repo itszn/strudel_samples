@@ -20,7 +20,7 @@ async function loadPreloadedPacks() {
           id,
           name: item.name,
           url: item.url,
-          fetch_url: item.fetch_url,
+          fetch_url: item.fetch_url || (item.builtin ? `/static/builtin/${item.url.split('/').pop()}` : undefined),
           sampleNames,
           sampleCount: sampleNames.length,
           favorite: false,

@@ -95,3 +95,16 @@ export async function copyTextToClipboard(text) {
     console.error('failed to copy text:', error);
   }
 }
+
+
+export async function downloadAllSamples(pack) {
+  let name = pack.name.replace(/[^a-z0-9-]/g, '-');
+
+  const dirHandle = await window.showDirectoryPicker();
+  const subDirHandle = await dirHandle.getDirectoryHandle(name, { 
+    create: true 
+  });
+
+
+
+}
