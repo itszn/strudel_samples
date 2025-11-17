@@ -1079,6 +1079,13 @@
     ]
   },
   {
+    "url": "https://raw.githubusercontent.com/kyrsive/gc-glitches2/refs/heads/main/strudel.json",
+    "name": "kyrsive/gc-glitches2",
+    "samples": [
+      "gglitch2"
+    ]
+  },
+  {
     "url": "https://raw.githubusercontent.com/kyrsive/gc-wavetables/refs/heads/main/strudel.json",
     "name": "kyrsive/gc-wavetables",
     "samples": [
